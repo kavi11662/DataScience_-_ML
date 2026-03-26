@@ -1,0 +1,5 @@
+dataset,n_engines,n_rows,mean_lifetime,n_op_conditions,useful_sensors
+FD001,100,20631,206.3,1423,14
+FD002,260,53759,206.8,9824,20
+FD003,100,24720,247.2,1479,15
+FD004,249,61249,246.0,10232,20
