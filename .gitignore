@@ -46,3 +46,13 @@ Thumbs.db
 
 # Zip files
 *.zip
+
+# Database files
+*.db
+*.sqlite
+*.sqlite3
+
+# Large artifacts (generated)
+data/predictive_maintenance.db
+*.csv
+*.png
