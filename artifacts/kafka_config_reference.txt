@@ -1,0 +1,32 @@
+
+# Production Kafka Configuration
+# ─────────────────────────────
+
+# Broker (docker-compose.yml):
+#   image: confluentinc/cp-kafka:7.6.0
+#   environment:
+#     KAFKA_BROKER_ID: 1
+#     KAFKA_ZOOKEEPER_CONNECT: zookeeper:2181
+#     KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://localhost:9092
+#     KAFKA_AUTO_CREATE_TOPICS_ENABLE: 'false'
+#     KAFKA_LOG_RETENTION_HOURS: 168       # 7 days
+#     KAFKA_LOG_SEGMENT_BYTES: 1073741824  # 1 GB
+
+# Topics:
+#   raw-sensor-data    partitions=6, replication=2, retention=7d
+#   cleaned-features   partitions=6, replication=2, retention=3d
+#   anomalies-flagged  partitions=3, replication=2, retention=30d
+
+# Producer config:
+#   acks=all            — strongest durability guarantee
+#   retries=5
+#   enable_idempotence=True  — exactly-once semantics
+#   compression_type=lz4     — ~40% size reduction
+#   batch_size=65536          — 64KB batches
+#   linger_ms=10             — wait up to 10ms for batch to fill
+
+# Consumer config:
+#   group_id=feature-engineering-group
+#   auto_offset_reset=earliest
+#   enable_auto_commit=True
+#   max_poll_records=500
